@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Escuela Sagrado Corazón de Jesús | Directorio Docente</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #fdf8f0 0%, #f2e8da 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem 1rem;
+    }
+
+    /* Tarjeta principal */
+    .card {
+      max-width: 720px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12), 0 6px 12px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+
+    /* Encabezado con institución */
+    .institution-header {
+      background: #8b2c1d;  /* rojo terroso cálido */
+      padding: 1.4rem 1.8rem;
+      text-align: center;
+      color: white;
+    }
+
+    .institution-name {
+      font-size: 1.7rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .institution-name::before {
+      content: "🏫";
+      font-size: 1.8rem;
+    }
+
+    .institution-sub {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-top: 6px;
+      font-weight: 400;
+    }
+
+    .card-header {
+      background: #2c4b3e;  /* verde oscuro elegante */
+      padding: 1rem 1.8rem;
+      color: white;
+      text-align: center;
+    }
+
+    .card-header h2 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .card-header p {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    .card-body {
+      padding: 2rem 2rem 2.2rem;
+    }
+
+    /* Estilos para grupos de selectores */
+    .field-group {
+      margin-bottom: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-group label {
+      font-weight: 600;
+      color: #2c4b3e;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.2px;
+    }
+
+    /* Selects personalizados */
+    .custom-select {
+      width: 100%;
+      padding: 0.9rem 1rem;
+      font-size: 1rem;
+      border: 2px solid #ddd2c0;
+      border-radius: 1.2rem;
+      background-color: white;
+      transition: all 0.25s;
+      cursor: pointer;
+      font-weight: 500;
+      color: #2d2f36;
+      appearance: none;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%238b5a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>');
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1.2rem;
+    }
+
+    .custom-select:focus {
+      outline: none;
+      border-color: #8b2c1d;
+      box-shadow: 0 0 0 3px rgba(139, 44, 29, 0.2);
+    }
+
+    .custom-select:disabled {
+      background-color: #f9f5ef;
+      color: #8d7b6b;
+      border-color: #e2d4c8;
+      cursor: not-allowed;
+    }
+
+    /* Tarjeta de resultado (número + botón WhatsApp) */
+    .result-box {
+      background: #fef7e8;
+      border-radius: 1.5rem;
+      margin-top: 1.8rem;
+      padding: 1.2rem 1.2rem;
+      border-left: 6px solid #25d366;
+      transition: all 0.2s;
+    }
+
+    .result-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      color: #2c4b3e;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .phone-whatsapp-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: white;
+      border-radius: 1.2rem;
+      padding: 0.4rem 0.4rem 0.4rem 1rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .phone-number-display {
+      font-size: 1.7rem;
+      font-weight: 700;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      color: #1f3b32;
+      letter-spacing: 0.5px;
+      word-break: break-word;
+    }
+
+    .whatsapp-btn {
+      background-color: #25d366;
+      color: white;
+      border: none;
+      padding: 0.65rem 1.2rem;
+      border-radius: 2.5rem;
+      font-weight: 600;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      text-decoration: none;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+
+    .whatsapp-btn:hover {
+      background-color: #128c7e;
+      transform: scale(0.97);
+    }
+
+    .whatsapp-btn:active {
+      transform: scale(0.96);
+    }
+
+    .empty-phone {
+      color: #a9947c;
+      font-weight: 500;
+      font-size: 1rem;
+      text-align: center;
+      background: #f3ede5;
+      padding: 0.9rem;
+      border-radius: 1rem;
+    }
+
+    .info-note {
+      background: #ecf3ef;
+      border-radius: 1rem;
+      padding: 0.7rem 1rem;
+      margin-top: 1.5rem;
+      font-size: 0.75rem;
+      color: #2c5a48;
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    hr {
+      margin: 0.5rem 0 0.8rem;
+      border: 0;
+      height: 1px;
+      background: linear-gradient(to right, #e2cfb5, transparent);
+    }
+
+    @media (max-width: 550px) {
+      .card-body {
+        padding: 1.5rem;
+      }
+      .phone-number-display {
+        font-size: 1.3rem;
+      }
+      .whatsapp-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+      }
+      .institution-name {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <!-- Nombre de la institución destacado -->
+  <div class="institution-header">
+    <div class="institution-name">ESCUELA SAGRADO CORAZÓN DE JESÚS</div>
+    <div class="institution-sub">Compromiso educativo · Valores y excelencia</div>
+  </div>
+  <div class="card-header">
+    <h2>📋 Directorio por Área</h2>
+    <p>Seleccioná un área, elegí un docente y contactá vía WhatsApp al instante</p>
+  </div>
+  <div class="card-body">
+    <!-- Selector de ÁREA -->
+    <div class="field-group">
+      <label><i>🏛️</i> Área Académica / Administrativa</label>
+      <select id="areaSelect" class="custom-select">
+        <option value="" disabled selected>— Seleccionar un área —</option>
+      </select>
+    </div>
+
+    <!-- Selector de PROFESOR (dinámico) -->
+    <div class="field-group">
+      <label><i>👩‍🏫</i> Profesor / Docente</label>
+      <select id="profesorSelect" class="custom-select" disabled>
+        <option value="" disabled>Primero elige un área</option>
+      </select>
+    </div>
+
+    <!-- Visualización del número + botón WhatsApp directo -->
+    <div class="result-box">
+      <div class="result-label">
+        <span>📱 CONTACTO DIRECTO</span>
+        <span style="font-size:0.7rem;">🇵🇾 +595</span>
+      </div>
+      <div id="whatsappContainer" class="phone-whatsapp-wrapper empty-phone" style="justify-content: space-between;">
+        <span id="numeroDisplay" class="phone-number-display" style="color:#a68b72;">— • —</span>
+        <a id="whatsappLink" class="whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" style="pointer-events: none; opacity: 0.6;">
+          💬 WhatsApp
+        </a>
+      </div>
+      <div class="info-note">
+        <span>✨</span> Al hacer clic en WhatsApp se abre conversación con el número del docente (código Paraguay +595)
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  // BASE DE DATOS: ÁREAS con NOMBRES y CELULARES (según lista original)
+  // --------------------------------------------------------------
+  const directorio = {
+    "Administrativo": [
+      { nombre: "Antonio Soto", celular: "0961321942" },
+      { nombre: "Cintia Nuñez", celular: "0986452791" },
+      { nombre: "Basiano Dominguez", celular: "0983977259" }
+    ],
+    "Castellano y Guaraní": [
+      { nombre: "Antonio Soto", celular: "0961321942" },
+      { nombre: "Fani Ortega", celular: "0981244090" },
+      { nombre: "Lourdes M. Lopez", celular: "0975822348" },
+      { nombre: "Jorge Fariña", celular: "0986541733" }
+    ],
+    "Matemática": [
+      { nombre: "Carolina Fariña", celular: "0984971442" },
+      { nombre: "Rosa Alvarez", celular: "0981874838" }
+    ],
+    "Historia y Ética": [
+      { nombre: "Maria Iglesias", celular: "0986968393" },
+      { nombre: "Ricardo Cardenas", celular: "0982683479" },
+      { nombre: "Edelira Miltos", celular: "0983933061" }
+    ],
+    "Trabajo y Tecnología": [
+      { nombre: "Maria Iglesias", celular: "0986968393" },
+      { nombre: "Esmelda Sanchez", celular: "0983662235" }
+    ],
+    "Artística": [
+      { nombre: "Maria Iglesias", celular: "0986968393" },
+      { nombre: "Edelira Miltos", celular: "0983933061" }
+    ],
+    "Educación Física y Salud": [
+      { nombre: "Marco Barreto", celular: "0983227026" },
+      { nombre: "Raquel Benitez", celular: "0983548114" },
+      { nombre: "Edelira Miltos", celular: "0983933061" }
+    ],
+    "IPA": [
+      { nombre: "Vilma Gimenez", celular: "0986523004" },
+      { nombre: "Adelio Mujica", celular: "0983771467" },
+      { nombre: "Veronica Guerrero", celular: "0983759209" }
+    ]
+  };
+
+  // Orden de presentación de áreas (según la lista original)
+  const ordenAreas = [
+    "Administrativo",
+    "Castellano y Guaraní",
+    "Matemática",
+    "Historia y Ética",
+    "Trabajo y Tecnología",
+    "Artística",
+    "Educación Física y Salud",
+    "IPA"
+  ];
+
+  // Referencias a elementos del DOM
+  const areaSelect = document.getElementById("areaSelect");
+  const profesorSelect = document.getElementById("profesorSelect");
+  const numeroDisplaySpan = document.getElementById("numeroDisplay");
+  const whatsappLink = document.getElementById("whatsappLink");
+  const whatsappContainer = document.getElementById("whatsappContainer");
+
+  // ---------- FUNCIÓN para convertir número nacional a formato internacional WhatsApp (+595 sin el 0 inicial) ----------
+  function formatearNumeroWhatsApp(numeroLocal) {
+    if (!numeroLocal || typeof numeroLocal !== 'string') return null;
+    // Limpiar posibles espacios o guiones
+    let cleaned = numeroLocal.trim().replace(/\s+/g, '').replace(/[-.]/g, '');
+    // Verificar si empieza con 0 (formato paraguay típico 09xx)
+    if (cleaned.startsWith('0')) {
+      // Eliminar el cero inicial y agregar código 595
+      let sinCero = cleaned.substring(1);
+      return `595${sinCero}`;
+    }
+    // Si ya tiene formato internacional o comienza con 595, validar
+    if (cleaned.startsWith('595')) {
+      return cleaned;
+    }
+    // Si solo son 9 dígitos (asumimos sin cero ni código)
+    if (cleaned.length === 9 && /^\d+$/.test(cleaned)) {
+      return `595${cleaned}`;
+    }
+    // Si son 10 dígitos pero empieza con 9 (caso excepcional)
+    if (cleaned.length === 10 && cleaned.startsWith('9')) {
+      return `595${cleaned}`;
+    }
+    // fallback: retornar null o el mismo número (pero advertimos)
+    return null;
+  }
+
+  // ---------- Actualizar número mostrado y enlace WhatsApp ----------
+  function actualizarContacto(numeroLocal) {
+    if (!numeroLocal || numeroLocal === "") {
+      numeroDisplaySpan.textContent = "— • —";
+      numeroDisplaySpan.style.color = "#a68b72";
+      whatsappLink.style.pointerEvents = "none";
+      whatsappLink.style.opacity = "0.6";
+      whatsappLink.href = "#";
+      whatsappLink.setAttribute("aria-disabled", "true");
+      whatsappContainer.classList.add("empty-phone");
+      return;
+    }
+
+    // mostrar número local con formato legible
+    numeroDisplaySpan.textContent = numeroLocal;
+    numeroDisplaySpan.style.color = "#1f3b32";
+    whatsappContainer.classList.remove("empty-phone");
+    
+    // generar enlace de WhatsApp
+    const numeroInternacional = formatearNumeroWhatsApp(numeroLocal);
+    if (numeroInternacional) {
+      const whatsappUrl = `https://wa.me/${numeroInternacional}`;
+      whatsappLink.href = whatsappUrl;
+      whatsappLink.style.pointerEvents = "auto";
+      whatsappLink.style.opacity = "1";
+      whatsappLink.setAttribute("aria-disabled", "false");
+      whatsappLink.setAttribute("target", "_blank");
+      // texto alternativo por si acaso
+      whatsappLink.innerHTML = "💬 WhatsApp";
+    } else {
+      // si falla la conversión, no habilitar
+      whatsappLink.href = "#";
+      whatsappLink.style.pointerEvents = "none";
+      whatsappLink.style.opacity = "0.5";
+      whatsappLink.innerHTML = "⚠️ Número inválido";
+      console.warn("No se pudo formatear número:", numeroLocal);
+    }
+  }
+
+  // ---------- FUNCIÓN para resetear estado (sin área seleccionada) ----------
+  function resetearProfesoresYContacto() {
+    profesorSelect.innerHTML = '<option value="" disabled selected>— Primero elige un área —</option>';
+    profesorSelect.disabled = true;
+    actualizarContacto(null);  // limpia número y desactiva WhatsApp
+  }
+
+  // ---------- FUNCIÓN para cargar profesores según área ----------
+  function cargarProfesoresPorArea(areaSeleccionada) {
+    if (!areaSeleccionada || !directorio[areaSeleccionada]) {
+      resetearProfesoresYContacto();
+      return;
+    }
+
+    const listaDocentes = directorio[areaSeleccionada];
+    if (!listaDocentes || listaDocentes.length === 0) {
+      profesorSelect.innerHTML = '<option value="" disabled>No hay docentes en esta área</option>';
+      profesorSelect.disabled = true;
+      actualizarContacto(null);
+      return;
+    }
+
+    // Habilitar y construir opciones
+    profesorSelect.disabled = false;
+    profesorSelect.innerHTML = '<option value="" disabled selected>📌 Seleccionar un docente</option>';
+    
+    listaDocentes.forEach((docente) => {
+      const option = document.createElement("option");
+      option.value = docente.nombre;
+      option.textContent = docente.nombre;
+      option.setAttribute("data-number", docente.celular);
+      profesorSelect.appendChild(option);
+    });
+    
+    // Al cambiar de área, limpiamos el número
+    actualizarContacto(null);
+  }
+
+  // ---------- Evento: cambio en el selector de profesor (muestra el número y activa WhatsApp) ----------
+  function onProfesorChange() {
+    if (profesorSelect.disabled) {
+      actualizarContacto(null);
+      return;
+    }
+    const selectedOption = profesorSelect.options[profesorSelect.selectedIndex];
+    if (!selectedOption || selectedOption.disabled || !selectedOption.value) {
+      actualizarContacto(null);
+      return;
+    }
+    
+    const numeroCelular = selectedOption.getAttribute("data-number");
+    if (numeroCelular && numeroCelular.trim() !== "") {
+      actualizarContacto(numeroCelular.trim());
+    } else {
+      // fallback: buscar en el directorio activo por nombre
+      const areaActual = areaSelect.value;
+      if (areaActual && directorio[areaActual]) {
+        const profesorNombre = selectedOption.value;
+        const profesorData = directorio[areaActual].find(p => p.nombre === profesorNombre);
+        if (profesorData && profesorData.celular) {
+          actualizarContacto(profesorData.celular);
+          // actualizar el atributo data-number por coherencia
+          selectedOption.setAttribute("data-number", profesorData.celular);
+        } else {
+          actualizarContacto(null);
+        }
+      } else {
+        actualizarContacto(null);
+      }
+    }
+  }
+
+  // Cargar áreas en el select principal
+  function cargarAreas() {
+    areaSelect.innerHTML = '<option value="" disabled selected>— Seleccionar un área —</option>';
+    ordenAreas.forEach(area => {
+      if (directorio[area]) {
+        const option = document.createElement("option");
+        option.value = area;
+        option.textContent = area;
+        areaSelect.appendChild(option);
+      }
+    });
+  }
+
+  // Evento cambio de área
+  areaSelect.addEventListener("change", (e) => {
+    const area = e.target.value;
+    if (area && directorio[area]) {
+      cargarProfesoresPorArea(area);
+    } else {
+      resetearProfesoresYContacto();
+    }
+  });
+
+  // Evento cambio de profesor
+  profesorSelect.addEventListener("change", onProfesorChange);
+
+  // Inicializar todo
+  function init() {
+    cargarAreas();
+    resetearProfesoresYContacto();
+    // Aseguramos estado limpio
+    areaSelect.value = "";
+  }
+  
+  init();
+</script>
+</body>
+</html>
